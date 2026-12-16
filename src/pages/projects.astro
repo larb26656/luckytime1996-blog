@@ -1,0 +1,63 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import Typo from "@/components/typo/Typo.astro";
+
+// Ordered by repository creation, newest first.
+const projects = [
+  {
+    name: "Auto Podcast",
+    description: "Turn a written dialogue into a podcast with multiple speakers and text-to-speech providers.",
+    tags: ["Podcast", "TTS", "CLI"],
+    url: null,
+  },
+  {
+    name: "My Feed",
+    description: "A self-hosted reader for RSS feeds and links, with bookmarks and reading status.",
+    tags: ["Go", "React", "SQLite"],
+    url: "https://github.com/larb26656/my-feed",
+  },
+  {
+    name: "Event Tape",
+    description: "Record application events and explore their timing and payloads on a local timeline.",
+    tags: ["Developer tools", "Events", "TypeScript"],
+    url: "https://github.com/larb26656/event-tape",
+  },
+  {
+    name: "Cloudy",
+    description: "An AI agent sidekick for chat, ideas, memories, and artifacts.",
+    tags: ["AI", "Agents", "React"],
+    url: "https://github.com/larb26656/cloudy",
+  },
+  {
+    name: "Dev Utility",
+    description: "A collection of handy developer tools for generating and transforming data.",
+    tags: ["Developer tools", "React", "TypeScript"],
+    url: "https://github.com/larb26656/dev-utility",
+  },
+];
+---
+
+<MainLayout title="Side Projects" description="A collection of side projects by Luckytime1996.">
+  <section>
+    <Typo variant="h2" color="primary">> Side Projects</Typo>
+    <p class="mt-3 mb-8 text-gray-600">Things I've built and explored along the way.</p>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {projects.map((project) => (
+        <article class="flex flex-col gap-3 rounded-xl border border-gray-200 p-5">
+          <h2 class="text-xl font-semibold">{project.name}</h2>
+          <p class="text-gray-600">{project.description}</p>
+          <ul class="flex flex-wrap gap-2 p-0 list-none">
+            {project.tags.map((tag) => (
+              <li class="rounded-full bg-gray-100 px-3 py-1 text-sm text-gray-700">{tag}</li>
+            ))}
+          </ul>
+          {project.url && (
+            <a class="mt-auto font-medium underline underline-offset-4" href={project.url}>
+              View on GitHub <span class="sr-only">— {project.name}</span> ↗
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+</MainLayout>
